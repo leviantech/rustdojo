@@ -376,11 +376,9 @@ body,
   color: var(--text);
 }
 
-.brand-mark {
-  width: 8px;
-  height: 18px;
-  background: var(--accent);
-  border-radius: 1px;
+.brand-icon {
+  flex-shrink: 0;
+  display: block;
 }
 
 .mode-tabs {

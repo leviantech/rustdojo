@@ -432,7 +432,29 @@ export default function App() {
             </button>
           )}
           <div className="brand">
-            <span className="brand-mark" aria-hidden="true" />
+            <svg
+              className="brand-icon"
+              viewBox="0 0 32 32"
+              width="22"
+              height="22"
+              aria-hidden="true"
+            >
+              <path
+                fill="var(--accent)"
+                d="M16 3l2.2 2.4 3.2-.7 1 3.1 3.1 1-.7 3.2L27.2 16l-2.4 2.2.7 3.2-3.1 1-1 3.1-3.2-.7L16 27.2l-2.2-2.4-3.2.7-1-3.1-3.1-1 .7-3.2L4.8 16l2.4-2.2-.7-3.2 3.1-1 1-3.1 3.2.7L16 3zm0 6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13z"
+              />
+              <text
+                x="16"
+                y="19.5"
+                textAnchor="middle"
+                fontSize="10.5"
+                fontWeight="800"
+                fontFamily="JetBrains Mono, monospace"
+                fill="var(--text)"
+              >
+                R
+              </text>
+            </svg>
             <span>RustDojo</span>
           </div>
         </div>
