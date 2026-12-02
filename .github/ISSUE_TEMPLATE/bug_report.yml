@@ -1,0 +1,27 @@
+name: Bug Report
+description: Report a bug in RustDojo (UI, compiler runner, or lesson tests)
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open lesson ...
+        2. Run / Check Solution
+        3. See error ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "e.g., Docker on macOS / Ubuntu / Proxmox KVM"

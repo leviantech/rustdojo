@@ -1,0 +1,406 @@
+{
+  "belts": [
+    {
+      "id": "white",
+      "name": "White Belt",
+      "color": "#e2e8f0",
+      "description": "Foundations: printing, variables, mutability, and basic types."
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow Belt",
+      "color": "#facc15",
+      "description": "Functions, expressions, conditionals, and loops."
+    },
+    {
+      "id": "green",
+      "name": "Green Belt",
+      "color": "#4ade80",
+      "description": "Rust's superpower: ownership, borrowing, and slices."
+    },
+    {
+      "id": "blue",
+      "name": "Blue Belt",
+      "color": "#60a5fa",
+      "description": "Modeling data with structs, enums, Option, Result, and pattern matching."
+    },
+    {
+      "id": "purple",
+      "name": "Purple Belt",
+      "color": "#a855f7",
+      "description": "Collections, generics, traits, and modules."
+    },
+    {
+      "id": "brown",
+      "name": "Brown Belt",
+      "color": "#d97706",
+      "description": "Idiomatic Rust: closures, iterators, error propagation, lifetimes, and dyn Trait."
+    },
+    {
+      "id": "black",
+      "name": "Black Belt",
+      "color": "#09090b",
+      "description": "Mastery: smart pointers, fearless concurrency, macros, and unsafe."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "hello-dojo",
+      "belt_id": "white",
+      "order": 1,
+      "title": "Hello, RustDojo!",
+      "summary": "Your first Rust program using main() and println!.",
+      "markdown": "# Hello, RustDojo!\n\nEvery executable Rust program starts in the `main` function. To print text to standard output, Rust uses the `println!` macro (notice the `!` — that means it's a macro, not a regular function).\n\n```rust\nfn main() {\n    println!(\"Hello, world!\");\n}\n```\n\n## Your Task\nUpdate `main()` so that it prints **exactly**:\n```\nWelcome to RustDojo!\n```",
+      "starter_code": "fn main() {\n    // TODO: Print \"Welcome to RustDojo!\" to stdout\n    println!(\"Hello, world!\");\n}\n",
+      "hints": [
+        "Replace \"Hello, world!\" inside println! with \"Welcome to RustDojo!\".",
+        "Make sure capitalization and the exclamation mark match exactly."
+      ],
+      "test_mode": "stdout",
+      "expected_stdout": "Welcome to RustDojo!"
+    },
+    {
+      "id": "variables-mutability",
+      "belt_id": "white",
+      "order": 2,
+      "title": "Variables & Mutability",
+      "summary": "Learn why variables are immutable by default and how to use mut.",
+      "markdown": "# Variables & Mutability\n\nIn Rust, variables declared with `let` are **immutable** by default. If you need to reassign a variable, you must explicitly opt in with `let mut`.\n\n```rust\nlet x = 5;       // immutable\nlet mut y = 10;  // mutable\ny += 5;          // ok!\n```\n\n## Your Task\nImplement `compute_score(base: i32, bonus: i32) -> i32`:\n1. Start with a mutable `score` initialized to `base`.\n2. Add `bonus` to `score`.\n3. Double `score` if `bonus > 0`.\n4. Return `score`.",
+      "starter_code": "pub fn compute_score(base: i32, bonus: i32) -> i32 {\n    let score = base;\n    // TODO: make `score` mutable, add `bonus`, and double `score` if `bonus > 0`\n    score\n}\n\nfn main() {\n    println!(\"Score: {}\", compute_score(10, 5));\n}\n",
+      "hints": [
+        "Change `let score = base;` to `let mut score = base;`.",
+        "Use `score += bonus;` and `if bonus > 0 { score *= 2; }`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_with_bonus() {\n        assert_eq!(compute_score(10, 5), 30);\n    }\n    #[test]\n    fn test_no_bonus() {\n        assert_eq!(compute_score(10, 0), 10);\n    }\n}"
+    },
+    {
+      "id": "data-types",
+      "belt_id": "white",
+      "order": 3,
+      "title": "Scalar Data Types",
+      "summary": "Explore Rust integers, floats, booleans, chars, and explicit type casting.",
+      "markdown": "# Scalar Data Types\n\nRust is statically typed and has **no implicit numeric conversions** (similar to Go, you must cast explicitly with `as`).\n\n### 1. Integers\n- **Signed**: `i8`, `i16`, `i32` *(default)*, `i64`, `i128`, `isize` (pointer size)\n- **Unsigned**: `u8`, `u16`, `u32`, `u64`, `u128`, `usize` (used for indexing/lengths)\n- Underscores improve readability: `let big = 1_000_000;`\n\n### 2. Floating-Point, Booleans & Chars\n- **Floats**: `f32`, `f64` *(default)*\n- **Boolean**: `bool` (`true` / `false`)\n- **Character**: `char` — 4-byte Unicode scalar value in single quotes: `let crab = '🦀';` (like Go's `rune`, whereas `&str` / `String` are UTF-8 strings in double quotes)\n\n```rust\nlet a: i32 = 10;\nlet b: f64 = 2.5;\nlet product = (a as f64) * b; // explicit cast required\n```\n\n## Your Task\n1. `multiply_mixed(a: i32, b: f64) -> f64`: cast `a` to `f64` and return `(a as f64) * b`.\n2. `is_ascii_digit(c: char) -> bool`: return `true` if `c` is between `'0'` and `'9'` inclusive.",
+      "starter_code": "pub fn multiply_mixed(a: i32, b: f64) -> f64 {\n    // TODO: cast `a` with `as f64` and multiply by `b`\n    let _ = (a, b);\n    0.0\n}\n\npub fn is_ascii_digit(c: char) -> bool {\n    // TODO: check if c is in '0'..='9'\n    let _ = c;\n    false\n}\n\nfn main() {\n    let count: usize = 3;\n    let flag: bool = true;\n    let badge: char = '🦀';\n    println!(\"count={count}, flag={flag}, badge={badge}\");\n    println!(\"mixed={}\", multiply_mixed(4, 2.5));\n    println!(\"digit='7'? {}\", is_ascii_digit('7'));\n}\n",
+      "hints": [
+        "In `multiply_mixed`: `(a as f64) * b`.",
+        "In `is_ascii_digit`: `c >= '0' && c <= '9'` (or `c.is_ascii_digit()`)."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_multiply_mixed() {\n        assert!((multiply_mixed(4, 2.5) - 10.0).abs() < 1e-6);\n        assert!((multiply_mixed(-3, 1.5) - (-4.5)).abs() < 1e-6);\n    }\n    #[test]\n    fn test_is_ascii_digit() {\n        assert!(is_ascii_digit('0'));\n        assert!(is_ascii_digit('9'));\n        assert!(!is_ascii_digit('a'));\n        assert!(!is_ascii_digit('🦀'));\n    }\n}"
+    },
+    {
+      "id": "tuples-and-arrays",
+      "belt_id": "white",
+      "order": 4,
+      "title": "Tuples & Arrays",
+      "summary": "Group fixed-size heterogeneous values in tuples and homogeneous values in arrays.",
+      "markdown": "# Tuples & Arrays\n\n- **Tuples** group values of different types: `let tup: (i32, &str) = (42, \"rust\");` — access elements with `tup.0`, `tup.1` or destructure with `let (n, s) = tup;`.\n- **Arrays** have a fixed length and identical element types: `let arr: [i32; 4] = [1, 2, 3, 4];`.\n\n## Your Task\n1. Implement `swap_pair(pair: (i32, &str)) -> (&str, i32)` to return the tuple in reversed order.\n2. Implement `sum_first_three(nums: &[i32; 4]) -> i32` to return the sum of the first three elements.",
+      "starter_code": "pub fn swap_pair(pair: (i32, &str)) -> (&str, i32) {\n    // TODO: return (pair.1, pair.0)\n    (\"\", 0)\n}\n\npub fn sum_first_three(nums: &[i32; 4]) -> i32 {\n    // TODO: sum nums[0], nums[1], and nums[2]\n    0\n}\n\nfn main() {\n    println!(\"{:?}\", swap_pair((7, \"dojo\")));\n    println!(\"{}\", sum_first_three(&[10, 20, 30, 99]));\n}\n",
+      "hints": [
+        "For swap_pair: `(pair.1, pair.0)`.",
+        "For sum_first_three: `nums[0] + nums[1] + nums[2]`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_swap() {\n        assert_eq!(swap_pair((7, \"dojo\")), (\"dojo\", 7));\n    }\n    #[test]\n    fn test_sum() {\n        assert_eq!(sum_first_three(&[10, 20, 30, 99]), 60);\n        assert_eq!(sum_first_three(&[-1, 5, 6, 100]), 10);\n    }\n}"
+    },
+    {
+      "id": "functions-expressions",
+      "belt_id": "yellow",
+      "order": 5,
+      "title": "Functions & Expressions",
+      "summary": "Understand statements vs expressions and implicit returns in Rust.",
+      "markdown": "# Functions & Expressions\n\nIn Rust, function bodies are made of statements and optionally end with an **expression** (no trailing semicolon `;`), which becomes the return value:\n\n```rust\nfn add_one(x: i32) -> i32 {\n    x + 1 // no semicolon -> returned!\n}\n```\n\n## Your Task\n1. Implement `is_even(n: i32) -> bool` returning `true` if `n` is divisible by 2.\n2. Implement `celsius_to_fahrenheit(c: f64) -> f64` using `c * 1.8 + 32.0`.",
+      "starter_code": "pub fn is_even(n: i32) -> bool {\n    // TODO\n    false\n}\n\npub fn celsius_to_fahrenheit(c: f64) -> f64 {\n    // TODO\n    0.0\n}\n\nfn main() {\n    println!(\"4 is even: {}\", is_even(4));\n    println!(\"100C = {}F\", celsius_to_fahrenheit(100.0));\n}\n",
+      "hints": [
+        "`n % 2 == 0` evaluates directly to a `bool`.",
+        "Leave off the semicolon on the final expression to return it."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_even() {\n        assert!(is_even(4));\n        assert!(is_even(0));\n        assert!(!is_even(7));\n    }\n    #[test]\n    fn test_temp() {\n        assert!((celsius_to_fahrenheit(0.0) - 32.0).abs() < 1e-6);\n        assert!((celsius_to_fahrenheit(100.0) - 212.0).abs() < 1e-6);\n    }\n}"
+    },
+    {
+      "id": "control-flow-loops",
+      "belt_id": "yellow",
+      "order": 6,
+      "title": "Control Flow & Loops",
+      "summary": "Master if/else expressions and for loops over ranges.",
+      "markdown": "# Control Flow & Loops\n\nIn Rust, `if` is an expression, so you can assign its result or return it directly. Ranges like `1..=n` (inclusive) pair cleanly with `for` loops:\n\n```rust\nfor i in 1..=5 {\n    // 1, 2, 3, 4, 5\n}\n```\n\n## Your Task\n1. `fizzbuzz_label(n: u32) -> &'static str`: return `\"FizzBuzz\"` if divisible by 15, `\"Fizz\"` if divisible by 3, `\"Buzz\"` if divisible by 5, or `\"Other\"` otherwise.\n2. `sum_up_to(n: u32) -> u32`: return the sum of all numbers from `1` to `n` inclusive.",
+      "starter_code": "pub fn fizzbuzz_label(n: u32) -> &'static str {\n    // TODO\n    \"\"\n}\n\npub fn sum_up_to(n: u32) -> u32 {\n    // TODO\n    0\n}\n\nfn main() {\n    println!(\"15 -> {}\", fizzbuzz_label(15));\n    println!(\"sum(5) = {}\", sum_up_to(5));\n}\n",
+      "hints": [
+        "Check `n % 15 == 0` before checking `n % 3 == 0` or `n % 5 == 0`.",
+        "Use `for i in 1..=n { total += i; }`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_fizzbuzz() {\n        assert_eq!(fizzbuzz_label(15), \"FizzBuzz\");\n        assert_eq!(fizzbuzz_label(9), \"Fizz\");\n        assert_eq!(fizzbuzz_label(10), \"Buzz\");\n        assert_eq!(fizzbuzz_label(7), \"Other\");\n    }\n    #[test]\n    fn test_sum_up_to() {\n        assert_eq!(sum_up_to(0), 0);\n        assert_eq!(sum_up_to(5), 15);\n        assert_eq!(sum_up_to(10), 55);\n    }\n}"
+    },
+    {
+      "id": "ownership-basics",
+      "belt_id": "green",
+      "order": 7,
+      "title": "Ownership Basics",
+      "summary": "Understand move semantics and returning ownership of a String.",
+      "markdown": "# Ownership Basics\n\nIn Rust, each value has a single **owner**. When you pass a heap-allocated `String` into a function by value, ownership **moves** into that function. If the caller still needs the `String`, the function can return ownership back in a tuple.\n\n## Your Task\nImplement `take_and_measure(s: String) -> (String, usize)`:\nCompute `s.len()` and return `(s, len)` without cloning `s`.",
+      "starter_code": "pub fn take_and_measure(s: String) -> (String, usize) {\n    // TODO: compute len first, then return (s, len)\n    (String::new(), 0)\n}\n\nfn main() {\n    let text = String::from(\"rustdojo\");\n    let (returned, len) = take_and_measure(text);\n    println!(\"'{}' has length {}\", returned, len);\n}\n",
+      "hints": [
+        "Bind `let len = s.len();` before moving `s` into the returned tuple.",
+        "Return `(s, len)`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_measure() {\n        let (s, len) = take_and_measure(String::from(\"ferris\"));\n        assert_eq!(s, \"ferris\");\n        assert_eq!(len, 6);\n    }\n}"
+    },
+    {
+      "id": "borrowing-references",
+      "belt_id": "green",
+      "order": 8,
+      "title": "Borrowing & References",
+      "summary": "Borrow values with &T and mutate them with &mut T without taking ownership.",
+      "markdown": "# Borrowing & References\n\nInstead of moving ownership, functions can **borrow** values:\n- `&T` is an immutable (shared) reference.\n- `&mut T` is a mutable (exclusive) reference.\n\nAt any given time, you can have either **many `&T`** OR **one `&mut T`**, never both at once.\n\n## Your Task\n1. `append_exclamation(s: &mut String)`: push `'!'` onto `s`.\n2. `count_words(s: &str) -> usize`: count whitespace-separated words in `s`.",
+      "starter_code": "pub fn append_exclamation(s: &mut String) {\n    // TODO: push '!' onto s\n}\n\npub fn count_words(s: &str) -> usize {\n    // TODO: count words using s.split_whitespace().count()\n    0\n}\n\nfn main() {\n    let mut greeting = String::from(\"Hello Rust\");\n    append_exclamation(&mut greeting);\n    println!(\"{} ({} words)\", greeting, count_words(&greeting));\n}\n",
+      "hints": [
+        "Use `s.push('!');` in `append_exclamation`.",
+        "Use `s.split_whitespace().count()` in `count_words`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_append() {\n        let mut s = String::from(\"Go\");\n        append_exclamation(&mut s);\n        assert_eq!(s, \"Go!\");\n    }\n    #[test]\n    fn test_count_words() {\n        assert_eq!(count_words(\"hello rust dojo\"), 3);\n        assert_eq!(count_words(\"   \"), 0);\n    }\n}"
+    },
+    {
+      "id": "slices",
+      "belt_id": "green",
+      "order": 9,
+      "title": "String Slices",
+      "summary": "Work with &str slices that reference a contiguous portion of a String.",
+      "markdown": "# String Slices\n\nA string slice `&str` is a view into part of a `String` without copying any memory:\n\n```rust\nlet s = String::from(\"hello world\");\nlet hello: &str = &s[0..5];\n```\n\n## Your Task\nImplement `first_word(s: &str) -> &str`:\nReturn the substring before the first space `' '` (or the entire `s` if there is no space).",
+      "starter_code": "pub fn first_word(s: &str) -> &str {\n    // TODO: find the first space and return &s[..idx], or s if none\n    \"\"\n}\n\nfn main() {\n    println!(\"First word: {}\", first_word(\"cargo build --release\"));\n}\n",
+      "hints": [
+        "You can use `s.find(' ')` which returns `Option<usize>`.",
+        "Match on `s.find(' ')`: `Some(i) => &s[..i]`, `None => s`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_first_word() {\n        assert_eq!(first_word(\"hello world\"), \"hello\");\n        assert_eq!(first_word(\"rustacean\"), \"rustacean\");\n        assert_eq!(first_word(\"\"), \"\");\n    }\n}"
+    },
+    {
+      "id": "structs-methods",
+      "belt_id": "blue",
+      "order": 10,
+      "title": "Structs & Methods",
+      "summary": "Define custom data types with struct and attach behavior via impl.",
+      "markdown": "# Structs & Methods\n\nStructs bundle related fields together, and `impl` blocks define methods and associated functions on them:\n\n```rust\nstruct Point { x: i32, y: i32 }\nimpl Point {\n    fn origin() -> Self { Self { x: 0, y: 0 } }\n}\n```\n\n## Your Task\nComplete the `impl Rectangle` block:\n1. `new(width: u32, height: u32) -> Self`\n2. `area(&self) -> u32`\n3. `can_hold(&self, other: &Rectangle) -> bool` (returns `true` if `self.width > other.width && self.height > other.height`).",
+      "starter_code": "#[derive(Debug, PartialEq)]\npub struct Rectangle {\n    pub width: u32,\n    pub height: u32,\n}\n\nimpl Rectangle {\n    pub fn new(width: u32, height: u32) -> Self {\n        // TODO\n        Self { width: 0, height: 0 }\n    }\n\n    pub fn area(&self) -> u32 {\n        // TODO\n        0\n    }\n\n    pub fn can_hold(&self, other: &Rectangle) -> bool {\n        // TODO\n        false\n    }\n}\n\nfn main() {\n    let rect = Rectangle::new(10, 20);\n    println!(\"Area: {}\", rect.area());\n}\n",
+      "hints": [
+        "`Self { width, height }` uses field init shorthand.",
+        "`self.width * self.height` computes the area."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_rectangle() {\n        let big = Rectangle::new(10, 20);\n        let small = Rectangle::new(5, 10);\n        assert_eq!(big.area(), 200);\n        assert!(big.can_hold(&small));\n        assert!(!small.can_hold(&big));\n    }\n}"
+    },
+    {
+      "id": "enums-pattern-matching",
+      "belt_id": "blue",
+      "order": 11,
+      "title": "Enums & Pattern Matching",
+      "summary": "Model variants with rich data and handle every case exhaustively with match.",
+      "markdown": "# Enums & Pattern Matching\n\nRust enums can hold data inside each variant, and `match` forces you to handle **every** possible variant:\n\n```rust\nenum Message {\n    Text(String),\n    Quit,\n}\n```\n\n## Your Task\nImplement `execute(cmd: Command) -> String`:\n- `Command::Move { x, y }` -> `format!(\"Move to ({}, {})\", x, y)`\n- `Command::Say(msg)` -> `format!(\"Say: {}\", msg)`\n- `Command::Quit` -> `String::from(\"Quit\")`",
+      "starter_code": "pub enum Command {\n    Move { x: i32, y: i32 },\n    Say(String),\n    Quit,\n}\n\npub fn execute(cmd: Command) -> String {\n    // TODO: match on cmd\n    String::new()\n}\n\nfn main() {\n    println!(\"{}\", execute(Command::Move { x: 3, y: 4 }));\n}\n",
+      "hints": [
+        "Use `match cmd { Command::Move { x, y } => ..., Command::Say(msg) => ..., Command::Quit => ... }`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_commands() {\n        assert_eq!(execute(Command::Move { x: 2, y: -1 }), \"Move to (2, -1)\");\n        assert_eq!(execute(Command::Say(\"hi\".into())), \"Say: hi\");\n        assert_eq!(execute(Command::Quit), \"Quit\");\n    }\n}"
+    },
+    {
+      "id": "option-and-result",
+      "belt_id": "blue",
+      "order": 12,
+      "title": "Option & Result",
+      "summary": "Handle absence and recoverable errors safely without null or exceptions.",
+      "markdown": "# Option & Result\n\nRust has no `null`. Instead:\n- `Option<T>` is `Some(T)` or `None`.\n- `Result<T, E>` is `Ok(T)` or `Err(E)`.\n\n## Your Task\n1. `safe_divide(a: f64, b: f64) -> Result<f64, String>`: return `Err(String::from(\"division by zero\"))` if `b == 0.0`, otherwise `Ok(a / b)`.\n2. `first_positive(nums: &[i32]) -> Option<i32>`: return `Some(n)` for the first `n > 0`, or `None` if none exist.",
+      "starter_code": "pub fn safe_divide(a: f64, b: f64) -> Result<f64, String> {\n    // TODO\n    Err(String::new())\n}\n\npub fn first_positive(nums: &[i32]) -> Option<i32> {\n    // TODO\n    None\n}\n\nfn main() {\n    println!(\"{:?}\", safe_divide(10.0, 2.0));\n    println!(\"{:?}\", first_positive(&[-3, 0, 4, 9]));\n}\n",
+      "hints": [
+        "In `safe_divide`: `if b == 0.0 { Err(\"division by zero\".to_string()) } else { Ok(a / b) }`.",
+        "In `first_positive`: iterate `for &n in nums { if n > 0 { return Some(n); } }`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_divide() {\n        assert_eq!(safe_divide(10.0, 2.0), Ok(5.0));\n        assert!(safe_divide(10.0, 0.0).is_err());\n    }\n    #[test]\n    fn test_first_positive() {\n        assert_eq!(first_positive(&[-5, 0, 3, 8]), Some(3));\n        assert_eq!(first_positive(&[-5, -1, 0]), None);\n    }\n}"
+    },
+    {
+      "id": "collections-vec-hashmap",
+      "belt_id": "purple",
+      "order": 14,
+      "title": "Vec & HashMap",
+      "summary": "Count word frequencies using Rust's standard collections.",
+      "markdown": "# Vec & HashMap\n\n`Vec<T>` is a growable list and `HashMap<K, V>` stores key-value pairs. The `.entry(key).or_insert(0)` pattern makes frequency counting ergonomic:\n\n```rust\n*map.entry(word).or_insert(0) += 1;\n```\n\n## Your Task\nImplement `word_frequencies(text: &str) -> HashMap<String, usize>`:\nSplit `text` by whitespace, convert each word to lowercase (`word.to_lowercase()`), and count how many times each word appears.",
+      "starter_code": "use std::collections::HashMap;\n\npub fn word_frequencies(text: &str) -> HashMap<String, usize> {\n    let mut counts = HashMap::new();\n    // TODO: iterate text.split_whitespace() and update counts\n    counts\n}\n\nfn main() {\n    println!(\"{:?}\", word_frequencies(\"Rust rust dojo\"));\n}\n",
+      "hints": [
+        "Loop with `for word in text.split_whitespace()`.",
+        "Update with `*counts.entry(word.to_lowercase()).or_insert(0) += 1;`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_frequencies() {\n        let map = word_frequencies(\"Rust is fast and rust is safe\");\n        assert_eq!(map.get(\"rust\"), Some(&2));\n        assert_eq!(map.get(\"is\"), Some(&2));\n        assert_eq!(map.get(\"safe\"), Some(&1));\n    }\n}"
+    },
+    {
+      "id": "generics-traits",
+      "belt_id": "purple",
+      "order": 15,
+      "title": "Generics & Traits",
+      "summary": "Write reusable code across types using trait bounds.",
+      "markdown": "# Generics & Traits\n\nTraits define shared behavior (similar to interfaces). You can write generic functions constrained by trait bounds:\n\n```rust\nfn print_summary<T: Summarize>(item: &T) {\n    println!(\"{}\", item.summarize());\n}\n```\n\n## Your Task\n1. Implement `Summarize` for `Article` returning `format!(\"{} by {}\", self.title, self.author)`.\n2. Implement `notify<T: Summarize>(item: &T) -> String` returning `format!(\"Breaking: {}\", item.summarize())`.",
+      "starter_code": "pub trait Summarize {\n    fn summarize(&self) -> String;\n}\n\npub struct Article {\n    pub title: String,\n    pub author: String,\n}\n\nimpl Summarize for Article {\n    fn summarize(&self) -> String {\n        // TODO\n        String::new()\n    }\n}\n\npub fn notify<T: Summarize>(item: &T) -> String {\n    // TODO\n    String::new()\n}\n\nfn main() {\n    let a = Article {\n        title: \"Rust 2024\".into(),\n        author: \"Ferris\".into(),\n    };\n    println!(\"{}\", notify(&a));\n}\n",
+      "hints": [
+        "Inside `summarize`: `format!(\"{} by {}\", self.title, self.author)`.",
+        "Inside `notify`: `format!(\"Breaking: {}\", item.summarize())`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_trait() {\n        let a = Article { title: \"Ownership\".into(), author: \"Ferris\".into() };\n        assert_eq!(a.summarize(), \"Ownership by Ferris\");\n        assert_eq!(notify(&a), \"Breaking: Ownership by Ferris\");\n    }\n}"
+    },
+    {
+      "id": "closures-iterators",
+      "belt_id": "brown",
+      "order": 17,
+      "title": "Closures & Iterators",
+      "summary": "Chain zero-cost iterators with filter, map, and sum.",
+      "markdown": "# Closures & Iterators\n\nRust iterators are lazy and compile down to fast loops with zero-cost abstractions:\n\n```rust\nlet total: i32 = nums.iter().filter(|&&x| x > 0).sum();\n```\n\n## Your Task\nImplement `sum_even_squares(nums: &[i32]) -> i32` using iterator adapters (`iter`, `filter`, `map`, `sum`):\nKeep only even numbers (`x % 2 == 0`), square each (`x * x`), and sum them.",
+      "starter_code": "pub fn sum_even_squares(nums: &[i32]) -> i32 {\n    // TODO: use .iter().filter(...).map(...).sum()\n    0\n}\n\nfn main() {\n    println!(\"{}\", sum_even_squares(&[1, 2, 3, 4]));\n}\n",
+      "hints": [
+        "`nums.iter().filter(|&&x| x % 2 == 0).map(|&x| x * x).sum()`"
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_iterators() {\n        assert_eq!(sum_even_squares(&[1, 2, 3, 4]), 20);\n        assert_eq!(sum_even_squares(&[1, 3, 5]), 0);\n        assert_eq!(sum_even_squares(&[-2, 0, 2]), 8);\n    }\n}"
+    },
+    {
+      "id": "error-propagation",
+      "belt_id": "brown",
+      "order": 18,
+      "title": "Error Propagation with ?",
+      "summary": "Combine Result, map_err, and the ? operator for clean error handling.",
+      "markdown": "# Error Propagation with `?`\n\nThe `?` operator unwraps `Ok(val)` or returns `Err(e)` early from the function. Combined with `.map_err(...)`, it makes parsing and validation pipelines concise.\n\n```rust\nlet n: i32 = input.trim().parse().map_err(|_| \"invalid integer\".to_string())?;\n```\n\n## Your Task\nImplement `parse_and_double(input: &str) -> Result<i32, String>`:\n1. Parse `input.trim()` into an `i32` (converting parse errors to `String`).\n2. If the parsed number is negative, return `Err(String::from(\"must be non-negative\"))`.\n3. Otherwise return `Ok(n * 2)`.",
+      "starter_code": "pub fn parse_and_double(input: &str) -> Result<i32, String> {\n    // TODO: parse input.trim() using ? and map_err, check >= 0, return Ok(n * 2)\n    Err(String::new())\n}\n\nfn main() {\n    println!(\"{:?}\", parse_and_double(\" 21 \"));\n    println!(\"{:?}\", parse_and_double(\"-5\"));\n}\n",
+      "hints": [
+        "`let n: i32 = input.trim().parse().map_err(|e: std::num::ParseIntError| e.to_string())?;`",
+        "Then `if n < 0 { return Err(String::from(\"must be non-negative\")); }` and `Ok(n * 2)`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_valid() {\n        assert_eq!(parse_and_double(\" 21 \"), Ok(42));\n        assert_eq!(parse_and_double(\"0\"), Ok(0));\n    }\n    #[test]\n    fn test_errors() {\n        assert!(parse_and_double(\"abc\").is_err());\n        assert_eq!(parse_and_double(\"-3\"), Err(String::from(\"must be non-negative\")));\n    }\n}"
+    },
+    {
+      "id": "modules-visibility",
+      "belt_id": "purple",
+      "order": 16,
+      "title": "Modules & Visibility",
+      "summary": "Organize code with mod, pub, and use (Ch. 7).",
+      "markdown": "# Modules & Visibility\n\nUnlike Go (where capitalization controls visibility), everything in Rust is **private by default** and must be explicitly marked `pub`.\n\n```rust\nmod math {\n    pub fn add(a: i32, b: i32) -> i32 { a + b }\n}\nuse math::add;\n```\n\n## Your Task\nMake `geometry::area` and `geometry::Rect` (along with its `width` and `height` fields) public so `compute_area(w: u32, h: u32) -> u32` can construct `geometry::Rect` and call `geometry::area(&rect)`.",
+      "starter_code": "pub mod geometry {\n    struct Rect {\n        width: u32,\n        height: u32,\n    }\n\n    fn area(r: &Rect) -> u32 {\n        r.width * r.height\n    }\n}\n\npub fn compute_area(w: u32, h: u32) -> u32 {\n    // TODO: fix visibility in `geometry` above, then construct Rect and return area(&r)\n    let _ = (w, h);\n    0\n}\n\nfn main() {\n    println!(\"Area: {}\", compute_area(4, 5));\n}\n",
+      "hints": [
+        "Add `pub` before `struct Rect`, `width: u32`, `height: u32`, and `fn area`.",
+        "In `compute_area`: `let r = geometry::Rect { width: w, height: h }; geometry::area(&r)`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_module() {\n        let r = geometry::Rect { width: 3, height: 7 };\n        assert_eq!(geometry::area(&r), 21);\n        assert_eq!(compute_area(4, 5), 20);\n    }\n}"
+    },
+    {
+      "id": "if-let-patterns",
+      "belt_id": "blue",
+      "order": 13,
+      "title": "if let & let-else Patterns",
+      "summary": "Write concise pattern matching without boilerplate match arms (Ch. 6.3 & 18).",
+      "markdown": "# `if let` & `let-else` Patterns\n\nWhen you only care about one variant of an `Option` or `Result`, `if let` or `let-else` avoids a full `match`:\n\n```rust\nlet Some(port) = parse_port(s) else {\n    return 8080; // must diverge (return, break, panic)\n};\n```\n\n## Your Task\nImplement `greet_user(name: Option<&str>) -> String`:\n- If `name` is `Some(n)` and `!n.is_empty()`, return `format!(\"Hello, {}!\", n)`.\n- Otherwise return `String::from(\"Hello, guest!\")`.",
+      "starter_code": "pub fn greet_user(name: Option<&str>) -> String {\n    // TODO: use `if let` or `let-else`\n    String::new()\n}\n\nfn main() {\n    println!(\"{}\", greet_user(Some(\"Ferris\")));\n    println!(\"{}\", greet_user(None));\n}\n",
+      "hints": [
+        "`let Some(n) = name else { return String::from(\"Hello, guest!\"); };`",
+        "Then check `if n.is_empty()`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_greet() {\n        assert_eq!(greet_user(Some(\"Ferris\")), \"Hello, Ferris!\");\n        assert_eq!(greet_user(Some(\"\")), \"Hello, guest!\");\n        assert_eq!(greet_user(None), \"Hello, guest!\");\n    }\n}"
+    },
+    {
+      "id": "lifetimes",
+      "belt_id": "brown",
+      "order": 19,
+      "title": "Lifetimes ('a)",
+      "summary": "Relate reference lifetimes across parameters and structs (Ch. 10.3).",
+      "markdown": "# Lifetimes (`'a`)\n\nLifetimes tell the compiler how long references live relative to each other—preventing dangling pointers at compile time with zero runtime overhead.\n\n```rust\nfn longest<'a>(x: &'a str, y: &'a str) -> &'a str {\n    if x.len() >= y.len() { x } else { y }\n}\n```\n\n## Your Task\n1. Implement `longest<'a>(x: &'a str, y: &'a str) -> &'a str` returning the longer string slice (`x` on ties).\n2. Define `pub struct Excerpt<'a> { pub part: &'a str }` and `impl<'a> Excerpt<'a>` with `pub fn len(&self) -> usize`.",
+      "starter_code": "pub fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {\n    // TODO\n    x\n}\n\npub struct Excerpt<'a> {\n    pub part: &'a str,\n}\n\nimpl<'a> Excerpt<'a> {\n    pub fn len(&self) -> usize {\n        // TODO\n        0\n    }\n}\n\nfn main() {\n    let a = String::from(\"rustacean\");\n    let b = \"go\";\n    let win = longest(&a, b);\n    let ex = Excerpt { part: win };\n    println!(\"{} ({})\", ex.part, ex.len());\n}\n",
+      "hints": [
+        "In `longest`: `if x.len() >= y.len() { x } else { y }`.",
+        "In `Excerpt::len`: `self.part.len()`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_longest() {\n        assert_eq!(longest(\"short\", \"longer_str\"), \"longer_str\");\n        assert_eq!(longest(\"same\", \"size\"), \"same\");\n    }\n    #[test]\n    fn test_excerpt() {\n        let s = String::from(\"hello world\");\n        let ex = Excerpt { part: &s[..5] };\n        assert_eq!(ex.len(), 5);\n    }\n}"
+    },
+    {
+      "id": "trait-objects-dyn",
+      "belt_id": "brown",
+      "order": 20,
+      "title": "Trait Objects (dyn Trait)",
+      "summary": "Use dynamic dispatch like Go interfaces with Box<dyn Trait> (Ch. 17.2).",
+      "markdown": "# Trait Objects (`dyn Trait`)\n\nComing from Go, `Box<dyn Shape>` is the closest equivalent to a Go `interface` value (`[]Shape`): it allows a `Vec` to hold **different concrete types** that implement the same trait via dynamic dispatch (vtable).\n\n```rust\nlet shapes: Vec<Box<dyn Shape>> = vec![Box::new(Circle { r: 2.0 }), Box::new(Square { s: 3.0 })];\n```\n\n## Your Task\nImplement `Shape` for `Circle` (`std::f64::consts::PI * self.r * self.r`) and `Square` (`self.s * self.s`), then implement `total_area(shapes: &[Box<dyn Shape>]) -> f64`.",
+      "starter_code": "pub trait Shape {\n    fn area(&self) -> f64;\n}\n\npub struct Circle {\n    pub r: f64,\n}\n\npub struct Square {\n    pub s: f64,\n}\n\nimpl Shape for Circle {\n    fn area(&self) -> f64 {\n        // TODO: std::f64::consts::PI * self.r * self.r\n        0.0\n    }\n}\n\nimpl Shape for Square {\n    fn area(&self) -> f64 {\n        // TODO: self.s * self.s\n        0.0\n    }\n}\n\npub fn total_area(shapes: &[Box<dyn Shape>]) -> f64 {\n    // TODO: sum s.area() across shapes\n    0.0\n}\n\nfn main() {\n    let list: Vec<Box<dyn Shape>> = vec![Box::new(Square { s: 3.0 }), Box::new(Circle { r: 1.0 })];\n    println!(\"Total area: {:.2}\", total_area(&list));\n}\n",
+      "hints": [
+        "In `total_area`: `shapes.iter().map(|s| s.area()).sum()`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_dyn_shapes() {\n        let list: Vec<Box<dyn Shape>> = vec![\n            Box::new(Square { s: 4.0 }),\n            Box::new(Circle { r: 2.0 }),\n        ];\n        let expected = 16.0 + std::f64::consts::PI * 4.0;\n        assert!((total_area(&list) - expected).abs() < 1e-6);\n    }\n}"
+    },
+    {
+      "id": "smart-pointers",
+      "belt_id": "black",
+      "order": 21,
+      "title": "Smart Pointers (Box, Rc, RefCell)",
+      "summary": "Heap-allocate recursive types and share mutable state in single-threaded code (Ch. 15).",
+      "markdown": "# Smart Pointers (`Box`, `Rc`, `RefCell`)\n\n- `Box<T>`: owns a value on the heap (needed for recursive types like linked lists/trees).\n- `Rc<T>`: reference-counted shared ownership (single-threaded).\n- `RefCell<T>`: interior mutability (borrow rules checked at runtime instead of compile time).\n\n## Your Task\n1. Implement `sum_list(node: &List) -> i32` for the recursive `Box<List>` enum.\n2. Implement `bump_shared(counter: &Rc<RefCell<i32>>, delta: i32)` to add `delta` to the inner value.",
+      "starter_code": "use std::cell::RefCell;\nuse std::rc::Rc;\n\npub enum List {\n    Cons(i32, Box<List>),\n    Nil,\n}\n\npub fn sum_list(node: &List) -> i32 {\n    // TODO: match node: Cons(val, next) => val + sum_list(next), Nil => 0\n    0\n}\n\npub fn bump_shared(counter: &Rc<RefCell<i32>>, delta: i32) {\n    // TODO: *counter.borrow_mut() += delta;\n}\n\nfn main() {\n    let list = List::Cons(1, Box::new(List::Cons(2, Box::new(List::Nil))));\n    println!(\"List sum: {}\", sum_list(&list));\n    let c = Rc::new(RefCell::new(10));\n    bump_shared(&c, 5);\n    println!(\"Counter: {}\", *c.borrow());\n}\n",
+      "hints": [
+        "In `sum_list`: `match node { List::Cons(v, next) => v + sum_list(next), List::Nil => 0 }`.",
+        "In `bump_shared`: `*counter.borrow_mut() += delta;`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_box_list() {\n        let list = List::Cons(10, Box::new(List::Cons(20, Box::new(List::Cons(5, Box::new(List::Nil))))));\n        assert_eq!(sum_list(&list), 35);\n    }\n    #[test]\n    fn test_rc_refcell() {\n        let c = Rc::new(RefCell::new(1));\n        let c2 = Rc::clone(&c);\n        bump_shared(&c, 4);\n        bump_shared(&c2, 5);\n        assert_eq!(*c.borrow(), 10);\n    }\n}"
+    },
+    {
+      "id": "concurrency-threads-channels",
+      "belt_id": "black",
+      "order": 22,
+      "title": "Threads & Channels (mpsc)",
+      "summary": "Spawn OS threads and pass messages like Go channels (Ch. 16.1–16.2).",
+      "markdown": "# Threads & Channels (`mpsc`)\n\nLike Go's goroutines + channels, Rust supports message passing via `std::sync::mpsc::channel()` (multiple producer, single consumer) combined with `std::thread::spawn`.\n\nNote: `move || { ... }` transfers ownership of captured variables into the spawned thread.\n\n## Your Task\nImplement `parallel_square_sum(nums: Vec<i32>) -> i32`:\nFor each number `n` in `nums`, spawn a thread that sends `n * n` over an `mpsc` channel, then collect and sum all results on the main thread.",
+      "starter_code": "use std::sync::mpsc;\nuse std::thread;\n\npub fn parallel_square_sum(nums: Vec<i32>) -> i32 {\n    let (tx, rx) = mpsc::channel();\n    let count = nums.len();\n    // TODO: for each n in nums, clone tx, spawn a move thread sending n * n\n    // then drop original tx (or loop `0..count` calling rx.recv().unwrap()) and sum!\n    let _ = (tx, rx, count, thread::current());\n    0\n}\n\nfn main() {\n    println!(\"Sum: {}\", parallel_square_sum(vec![1, 2, 3, 4]));\n}\n",
+      "hints": [
+        "`for n in nums { let tx = tx.clone(); thread::spawn(move || { tx.send(n * n).unwrap(); }); }`",
+        "`drop(tx); rx.iter().sum()` (or sum `count` items with `rx.recv().unwrap()`)."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_mpsc() {\n        assert_eq!(parallel_square_sum(vec![1, 2, 3, 4]), 30);\n        assert_eq!(parallel_square_sum(vec![]), 0);\n    }\n}"
+    },
+    {
+      "id": "concurrency-arc-mutex",
+      "belt_id": "black",
+      "order": 23,
+      "title": "Shared State (Arc<Mutex<T>>)",
+      "summary": "Share mutable state safely across threads without data races (Ch. 16.3).",
+      "markdown": "# Shared State (`Arc<Mutex<T>>`)\n\nIn Go, a `sync.Mutex` sits next to the data and you must remember to lock it. In Rust, `Mutex<T>` **wraps and owns** the data—the compiler makes it impossible to access `T` without locking.\n\nTo share a `Mutex<T>` across threads, wrap it in `Arc<T>` (Atomic Reference Counting).\n\n## Your Task\nImplement `concurrent_increment(threads: usize, increments_per_thread: usize) -> usize`:\nCreate `Arc::new(Mutex::new(0))`, spawn `threads` threads, each incrementing the counter `increments_per_thread` times, join all threads, and return the final count.",
+      "starter_code": "use std::sync::{Arc, Mutex};\nuse std::thread;\n\npub fn concurrent_increment(threads: usize, increments_per_thread: usize) -> usize {\n    let counter = Arc::new(Mutex::new(0usize));\n    // TODO: spawn `threads` threads, join them, and return the final count\n    let _ = (increments_per_thread, thread::current());\n    0\n}\n\nfn main() {\n    println!(\"Final: {}\", concurrent_increment(4, 100));\n}\n",
+      "hints": [
+        "Store join handles in a `Vec`, clone `Arc::clone(&counter)` before each `thread::spawn(move || ...)`.",
+        "Inside the loop: `*c.lock().unwrap() += 1;`.",
+        "Bind `let total = *counter.lock().unwrap(); total` so the MutexGuard drops before `counter`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_arc_mutex() {\n        assert_eq!(concurrent_increment(8, 250), 2000);\n        assert_eq!(concurrent_increment(0, 10), 0);\n    }\n}"
+    },
+    {
+      "id": "macros-and-unsafe",
+      "belt_id": "black",
+      "order": 24,
+      "title": "Macros & Unsafe Basics",
+      "summary": "Write a declarative macro_rules! and dereference a raw pointer in unsafe (Ch. 19).",
+      "markdown": "# Macros & `unsafe` Basics\n\n- **`macro_rules!`** generates code at compile time (like `vec![]` or `println!()`).\n- **`unsafe`** unlocks 5 superpowers (including dereferencing raw pointers `*const T`), letting you build low-level abstractions while keeping the rest of your codebase safe.\n\n## Your Task\n1. Complete `macro_rules! sum_all` so `sum_all!(1, 2, 3)` expands to `0 + 1 + 2 + 3`.\n2. Implement `read_raw(ptr: *const i32) -> i32` using an `unsafe` block to dereference `ptr`.",
+      "starter_code": "#[macro_export]\nmacro_rules! sum_all {\n    ( $( $x:expr ),* ) => {\n        {\n            let mut total = 0;\n            // TODO: $( total += $x; )*\n            total\n        }\n    };\n}\n\npub fn read_raw(ptr: *const i32) -> i32 {\n    // TODO: unsafe { *ptr }\n    let _ = ptr;\n    0\n}\n\nfn main() {\n    let n = 42;\n    println!(\"sum_all = {}\", sum_all!(10, 20, 12));\n    println!(\"read_raw = {}\", read_raw(&n as *const i32));\n}\n",
+      "hints": [
+        "Inside `sum_all!`: `$( total += $x; )*`.",
+        "Inside `read_raw`: `unsafe { *ptr }`."
+      ],
+      "test_mode": "unit",
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_macro() {\n        assert_eq!(sum_all!(), 0);\n        assert_eq!(sum_all!(1, 2, 3, 4), 10);\n    }\n    #[test]\n    fn test_unsafe_ptr() {\n        let val = 99;\n        assert_eq!(read_raw(&val as *const i32), 99);\n    }\n}"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+name: Lesson Suggestion
+description: Suggest a new Rust lesson or improvement to an existing belt
+title: "[Lesson]: "
+labels: ["curriculum"]
+body:
+  - type: dropdown
+    id: belt
+    attributes:
+      label: Target Belt
+      options:
+        - White Belt
+        - Yellow Belt
+        - Green Belt
+        - Blue Belt
+        - Purple Belt
+        - Brown Belt
+        - Black Belt
+    validations:
+      required: true
+  - type: textarea
+    id: topic
+    attributes:
+      label: Topic & Learning Goal
+      description: What Rust concept should this lesson teach and how should it be tested?
+    validations:
+      required: true
