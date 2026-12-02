@@ -45,6 +45,21 @@
   ],
   "lessons": [
     {
+      "id": "rust-mental-model",
+      "belt_id": "white",
+      "order": 0,
+      "title": "The Rust Mental Model",
+      "summary": "Why Rust exists, memory safety without a GC, and how it compares to Go.",
+      "markdown": "# Welcome to RustDojo\n\nBefore writing syntax, here is the **mental model** behind Rust:\n\n### 1. Safety & Speed Without a Garbage Collector\nMost languages either manage memory manually (C/C++) or use a runtime Garbage Collector (Go, Java, JS). Rust checks memory safety at **compile time** via **Ownership & Borrowing**—giving you predictable performance with zero GC pauses.\n\n### 2. Quick Map for Go / Backend Developers\n- **No GC** → **Ownership & Borrowing** (`&T` shared, `&mut T` exclusive)\n- **No `nil`** → **`Option<T>`** (`Some(v)` / `None`)\n- **`if err != nil`** → **`Result<T, E>`** with the **`?`** operator\n- **Implicit interfaces** → **Explicit `trait` implementations**\n- **Goroutines + channels** → **OS threads / async + `Send` / `Sync` + `mpsc`**\n\n### 3. The Compiler Is Your Pair Programmer\nRust compiler errors are famously detailed—read the `help:` lines carefully! You also have **Clippy** running live in this editor.\n\n## Your Task\nRun `main()` to see the summary, then update the last `println!` to print **exactly**:\n```\nReady for the Dojo!\n```",
+      "starter_code": "fn main() {\n    println!(\"1. Memory safety without GC\");\n    println!(\"2. Option & Result instead of nil\");\n    println!(\"3. Fearless concurrency\");\n    // TODO: print \"Ready for the Dojo!\" as the final line\n    println!(\"Starting...\");\n}\n",
+      "hints": [
+        "Keep the first three `println!` lines as they are.",
+        "Change `println!(\"Starting...\");` to `println!(\"Ready for the Dojo!\");`."
+      ],
+      "test_mode": "stdout",
+      "expected_stdout": "1. Memory safety without GC\n2. Option & Result instead of nil\n3. Fearless concurrency\nReady for the Dojo!"
+    },
+    {
       "id": "hello-dojo",
       "belt_id": "white",
       "order": 1,

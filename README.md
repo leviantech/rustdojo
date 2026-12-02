@@ -6,7 +6,7 @@
 
 [![Rust 2021](https://img.shields.io/badge/Rust-2021-e04826?style=flat-square&logo=rust&logoColor=white)](#)
 [![Docker](https://img.shields.io/badge/Docker-Self--Hosted-18181b?style=flat-square&logo=docker&logoColor=white)](#quick-start)
-[![Lessons](https://img.shields.io/badge/24_Lessons-7_Belts-2b7a4b?style=flat-square)](#curriculum)
+[![Lessons](https://img.shields.io/badge/25_Lessons-7_Belts-2b7a4b?style=flat-square)](#curriculum)
 [![License: MIT](https://img.shields.io/badge/License-MIT-d4a038?style=flat-square)](LICENSE)
 
 <br />
@@ -33,7 +33,7 @@ Open **http://localhost:3000**.
 
 ## What's Inside
 
-- **24 Step-by-Step Lessons** across 7 belts — from `println!` and scalar types to lifetimes, `dyn Trait`, `Box`/`Rc`/`RefCell`, `mpsc` channels, `Arc<Mutex<T>>`, `macro_rules!`, and `unsafe`.
+- **25 Step-by-Step Lessons** across 7 belts — from the Rust mental model and scalar types to lifetimes, `dyn Trait`, `Box`/`Rc`/`RefCell`, `mpsc` channels, `Arc<Mutex<T>>`, `macro_rules!`, and `unsafe`.
 - **Live Clippy & `rustc` Linter** — real-time inline squiggles and diagnostics via `clippy-driver --emit=metadata`.
 - **Run & Auto-Test** — execute `main()` or verify solutions with `rustc --test` and `stdout` checks.
 - **Scratchpad** — free-play Rust editor outside the curriculum.
@@ -45,7 +45,7 @@ Open **http://localhost:3000**.
 
 | Belt | Lessons |
 | :--- | :--- |
-| **White** | `01` Hello RustDojo · `02` Variables & Mutability · `03` Scalar Data Types · `04` Tuples & Arrays |
+| **White** | `00` The Rust Mental Model · `01` Hello RustDojo · `02` Variables & Mutability · `03` Scalar Data Types · `04` Tuples & Arrays |
 | **Yellow** | `05` Functions & Expressions · `06` Control Flow & Loops |
 | **Green** | `07` Ownership Basics · `08` Borrowing & References · `09` String Slices |
 | **Blue** | `10` Structs & Methods · `11` Enums & Pattern Matching · `12` `Option` & `Result` · `13` `if let` & `let-else` |
