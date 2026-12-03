@@ -1,5 +1,6 @@
 mod lessons;
 mod runner;
+mod updates;
 
 use axum::{
     extract::State,
@@ -22,6 +23,7 @@ use tower_http::{
 struct AppState {
     curriculum: Arc<Curriculum>,
     exec_semaphore: Arc<Semaphore>,
+    updates: updates::SharedStatus,
 }
 
 #[derive(Serialize)]
@@ -57,6 +59,10 @@ async fn health() -> Json<HealthResponse> {
         status: "ok",
         rustc_version,
     })
+}
+
+async fn get_updates(State(state): State<AppState>) -> impl IntoResponse {
+    Json(state.updates.read().await.clone())
 }
 
 async fn get_curriculum(State(state): State<AppState>) -> impl IntoResponse {
@@ -161,15 +167,24 @@ async fn main() {
         .expect("Failed to load curriculum.json");
 
     println!(
-        "Loaded {} belts and {} lessons from {}",
+        "Loaded curriculum v{}: {} belts and {} lessons from {}",
+        curriculum.version,
         curriculum.belts.len(),
         curriculum.lessons.len(),
         curriculum_path.display()
     );
 
+    let update_config = updates::UpdateConfig::from_env();
+    let update_status = Arc::new(tokio::sync::RwLock::new(updates::initial_status(
+        &update_config,
+        curriculum.version,
+    )));
+    updates::spawn(update_config, Arc::clone(&update_status));
+
     let state = AppState {
         curriculum: Arc::new(curriculum),
         exec_semaphore: Arc::new(Semaphore::new(8)),
+        updates: update_status,
     };
 
     let index_html = static_dir.join("index.html");
@@ -178,6 +193,7 @@ async fn main() {
     let app = Router::new()
         .route("/api/health", get(health))
         .route("/api/curriculum", get(get_curriculum))
+        .route("/api/updates", get(get_updates))
         .route("/api/run", post(run_handler))
         .route("/api/test", post(test_handler))
         .route("/api/lint", post(lint_handler))

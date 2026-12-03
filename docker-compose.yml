@@ -5,6 +5,8 @@ services:
     ports:
       - "3000:3000"
     restart: unless-stopped
+    # environment:
+    #   RUSTDOJO_UPDATE_CHECK: "false"   # disable the daily GitHub update check
     read_only: true
     tmpfs:
       - /tmp:rw,exec,nosuid,nodev,size=256m

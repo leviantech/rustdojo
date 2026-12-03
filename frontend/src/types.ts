@@ -44,3 +44,18 @@ export interface LintResult {
   diagnostics: LintDiagnostic[];
   duration_ms: number;
 }
+
+export interface ComponentStatus {
+  current: string;
+  latest: string | null;
+  update_available: boolean;
+  url: string | null;
+}
+
+export interface UpdateStatus {
+  enabled: boolean;
+  checked_at: number | null;
+  app: ComponentStatus;
+  curriculum: ComponentStatus;
+  errors: string[];
+}

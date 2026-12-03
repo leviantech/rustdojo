@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  ArrowUpCircle,
   Circle,
   FlaskConical,
   Lightbulb,
@@ -32,6 +33,7 @@ import type {
   ExecutionResult,
   Lesson,
   LintResult,
+  UpdateStatus,
 } from "./types";
 
 const STORAGE_COMPLETED_KEY = "rustdojo:completed:v1";
@@ -55,7 +57,7 @@ const preserveIndentFallback = Prec.low(
 
 const DEFAULT_SCRATCHPAD = `// RustDojo Scratchpad — experiment freely with Rust 2021!
 fn main() {
-    let belts = ["White", "Yellow", "Green", "Blue", "Purple", "Brown", "Black"];
+    let belts = ["White", "Yellow", "Green", "Blue", "Purple", "Brown", "Black", "Red"];
     for (idx, belt) in belts.iter().enumerate() {
         println!("{}. {} Belt", idx + 1, belt);
     }
@@ -74,6 +76,7 @@ function loadJson<T>(key: string, fallback: T): T {
 export default function App() {
   const [curriculum, setCurriculum] = useState<Curriculum | null>(null);
   const [rustcVersion, setRustcVersion] = useState<string>("loading...");
+  const [updates, setUpdates] = useState<UpdateStatus | null>(null);
   const [mode, setMode] = useState<"curriculum" | "scratchpad">("curriculum");
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [theme, setTheme] = useState<"dark" | "light">(() =>
@@ -200,6 +203,11 @@ export default function App() {
       .then((r) => r.json())
       .then((d) => setRustcVersion(d.rustc_version || "rustc"))
       .catch(() => setRustcVersion("offline"));
+
+    fetch("/api/updates")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: UpdateStatus | null) => setUpdates(d))
+      .catch(() => setUpdates(null));
   }, []);
 
   useEffect(() => {
@@ -401,6 +409,32 @@ export default function App() {
   const completedCount = completedIds.filter((id) =>
     curriculum?.lessons.some((l) => l.id === id)
   ).length;
+  const updateNotice = useMemo(() => {
+    if (!updates?.enabled) return null;
+    const { app, curriculum } = updates;
+    const lines: string[] = [];
+    if (app.update_available && app.latest) {
+      lines.push(`RustDojo ${app.latest} is available (running ${app.current}).`);
+    }
+    if (curriculum.update_available && curriculum.latest) {
+      lines.push(
+        `Curriculum v${curriculum.latest} is available (running v${curriculum.current}).`
+      );
+    }
+    if (lines.length === 0) return null;
+    lines.push("Update: git pull && docker compose up --build -d");
+    const url =
+      (app.update_available ? app.url : curriculum.url) ??
+      "https://github.com/leviantech/rustdojo";
+    const label =
+      app.update_available && curriculum.update_available
+        ? "Updates"
+        : app.update_available
+          ? `${app.latest} available`
+          : "New lessons";
+    return { url, label, detail: lines.join("\n") };
+  }, [updates]);
+
   const progressPct =
     totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
 
@@ -511,6 +545,18 @@ export default function App() {
               />
             </div>
           </div>
+          {updateNotice && (
+            <a
+              className="update-pill"
+              href={updateNotice.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={updateNotice.detail}
+            >
+              <ArrowUpCircle size={12} />
+              <span>{updateNotice.label}</span>
+            </a>
+          )}
           <span className="rustc-pill">{rustcVersion}</span>
           <select
             className="style-select"
