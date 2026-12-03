@@ -55,7 +55,7 @@ const preserveIndentFallback = Prec.low(
 
 const DEFAULT_SCRATCHPAD = `// RustDojo Scratchpad — experiment freely with Rust 2021!
 fn main() {
-    let belts = ["White", "Yellow", "Green", "Blue", "Purple", "Brown", "Black"];
+    let belts = ["White", "Yellow", "Green", "Blue", "Purple", "Brown", "Black", "Red"];
     for (idx, belt) in belts.iter().enumerate() {
         println!("{}. {} Belt", idx + 1, belt);
     }
