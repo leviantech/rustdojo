@@ -103,6 +103,14 @@ The check makes two anonymous `GET` requests (to `api.github.com` and `raw.githu
 
 ---
 
+## Disclaimer
+
+RustDojo is a personal learning project, not an official Rust resource. Some lessons and docs were drafted with AI assistance; I verify them by working through them myself as I learn. Lessons and docs were written and checked against **Rust 1.100** (December 2026), and may drift as Rust, Clippy, and the linked sources change. When in doubt, trust the official docs: [The Rust Book](https://doc.rust-lang.org/book/), the [standard library docs](https://doc.rust-lang.org/std/), and the [Clippy lint list](https://rust-lang.github.io/rust-clippy/master/).
+
+Found something outdated or wrong? Please [open an issue](https://github.com/leviantech/rustdojo/issues).
+
+---
+
 ## License
 
 [MIT](LICENSE) © 2026 leviantech

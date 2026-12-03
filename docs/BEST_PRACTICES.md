@@ -2,7 +2,7 @@
 
 A condensed, verified reference that accompanies the **Red Belt · Best Practices** lessons (25–32). Lessons can only teach what fits in a single `rustc --test` file. This page covers the rest: workspace lints, Cargo profiles, CI, and dependency hygiene.
 
-Adapted from the [Rust Engineering Best Practices gist](https://gist.github.com/auser/c3161f55a8393faa8af5ddda68c6befa), with the corrections listed in [Errata](#errata-vs-the-source-gist). Every config snippet on this page was checked with Rust 1.100 / Clippy 0.1.100.
+> Adapted from the [Rust Engineering Best Practices gist](https://gist.github.com/auser/c3161f55a8393faa8af5ddda68c6befa) as of December 2026, with the corrections listed in [Errata](#errata-vs-the-source-gist). The source may have changed since. Every config snippet on this page was checked with Rust 1.100 / Clippy 0.1.100; newer toolchains may behave differently.
 
 ---
 
