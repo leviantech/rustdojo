@@ -71,6 +71,9 @@ impl From<&Lesson> for PublicLesson {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Curriculum {
+    /// Bump whenever lessons change, so self-hosted instances can be told an update exists.
+    #[serde(default)]
+    pub version: u32,
     pub belts: Vec<Belt>,
     pub lessons: Vec<Lesson>,
 }

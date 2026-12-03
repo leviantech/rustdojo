@@ -78,6 +78,31 @@ If exposing publicly (e.g. on Proxmox or a VPS), deploy inside an isolated **KVM
 
 ---
 
+## Updates
+
+The backend checks GitHub once a day and shows a badge in the top bar when either of these is newer than what you're running:
+
+- **App:** the latest [GitHub Release](https://github.com/leviantech/rustdojo/releases) vs. the backend's `Cargo.toml` version.
+- **Curriculum:** the `version` field of `lessons/curriculum.json` on `main` vs. your local copy.
+
+It only notifies and never downloads or applies anything, because lesson `test_code` is compiled and run on your server. To update:
+
+```bash
+git pull && docker compose up --build -d
+```
+
+| Env var | Default | Purpose |
+| :--- | :--- | :--- |
+| `RUSTDOJO_UPDATE_CHECK` | `true` | `false` turns the check off. No outbound requests are made at all. |
+| `RUSTDOJO_UPDATE_REPO` | `leviantech/rustdojo` | Point at your fork (`owner/name`). |
+| `RUSTDOJO_UPDATE_BRANCH` | `main` | Branch to read `curriculum.json` from. |
+
+The check makes two anonymous `GET` requests (to `api.github.com` and `raw.githubusercontent.com`) and sends no usage data. Status is available at `/api/updates`. If you block outbound traffic as recommended above, either allow those two hosts or set `RUSTDOJO_UPDATE_CHECK=false`.
+
+**Maintainers:** bump `"version"` in `curriculum.json` whenever lessons change, and tag releases as `vX.Y.Z` matching `backend/Cargo.toml`.
+
+---
+
 ## License
 
 [MIT](LICENSE) © 2026 leviantech
