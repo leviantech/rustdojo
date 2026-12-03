@@ -54,6 +54,8 @@ Open **http://localhost:3000**.
 | **Black** | `21` Smart Pointers (`Box`, `Rc`, `RefCell`) · `22` Threads & `mpsc` Channels · `23` `Arc<Mutex<T>>` · `24` Macros & `unsafe` |
 | **Red · Best Practices** | `25` Make Invalid States Unrepresentable · `26` Borrow, Don't Clone · `27` Typed Errors & `source()` · `28` Checked Arithmetic · `29` Caller-Owned Buffers & `debug_assert!` · `30` Type-State · `31` Bounded Capacity · `32` Sound `unsafe` |
 
+The Red Belt is backed by [`docs/BEST_PRACTICES.md`](docs/BEST_PRACTICES.md): workspace lints, Cargo profiles, and CI baseline that don't fit into single-file lessons.
+
 ---
 
 ## Shortcuts & Customization

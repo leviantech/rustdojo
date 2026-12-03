@@ -413,15 +413,16 @@
       "belt_id": "black",
       "order": 24,
       "title": "Macros & Unsafe Basics",
-      "summary": "Write a declarative macro_rules! and dereference a raw pointer in unsafe (Ch. 19).",
-      "markdown": "# Macros & `unsafe` Basics\n\n- **`macro_rules!`** generates code at compile time (like `vec![]` or `println!()`).\n- **`unsafe`** unlocks 5 superpowers (including dereferencing raw pointers `*const T`), letting you build low-level abstractions while keeping the rest of your codebase safe.\n\n## Your Task\n1. Complete `macro_rules! sum_all` so `sum_all!(1, 2, 3)` expands to `0 + 1 + 2 + 3`.\n2. Implement `read_raw(ptr: *const i32) -> i32` using an `unsafe` block to dereference `ptr`.",
-      "starter_code": "#[macro_export]\nmacro_rules! sum_all {\n    ( $( $x:expr ),* ) => {\n        {\n            let mut total = 0;\n            // TODO: $( total += $x; )*\n            total\n        }\n    };\n}\n\npub fn read_raw(ptr: *const i32) -> i32 {\n    // TODO: unsafe { *ptr }\n    let _ = ptr;\n    0\n}\n\nfn main() {\n    let n = 42;\n    println!(\"sum_all = {}\", sum_all!(10, 20, 12));\n    println!(\"read_raw = {}\", read_raw(&n as *const i32));\n}\n",
+      "summary": "Write a declarative macro_rules! and an unsafe fn that dereferences a raw pointer (Ch. 19).",
+      "markdown": "# Macros & `unsafe` Basics\n\n- **`macro_rules!`** generates code at compile time (like `vec![]` or `println!()`).\n- **`unsafe`** unlocks 5 superpowers (including dereferencing raw pointers `*const T`), letting you build low-level abstractions while keeping the rest of your codebase safe.\n\n### `unsafe fn` vs. an `unsafe` block\nA **safe** function must be sound for *every* possible input. This one isn't:\n\n```rust\npub fn read_raw(ptr: *const i32) -> i32 { unsafe { *ptr } }\nread_raw(std::ptr::null()); // compiles, then undefined behavior\n```\n\nWhen correctness depends on something the compiler can't check, put that requirement in the signature with **`unsafe fn`** and document it under `# Safety`. Callers then need an `unsafe { ... }` block, and a `// SAFETY:` comment saying why they meet the contract.\n\n## Your Task\n1. Complete `macro_rules! sum_all` so `sum_all!(1, 2, 3)` expands to `0 + 1 + 2 + 3`.\n2. Implement `unsafe fn read_raw(ptr: *const i32) -> i32` by dereferencing `ptr` inside an `unsafe` block.",
+      "starter_code": "#[macro_export]\nmacro_rules! sum_all {\n    ( $( $x:expr ),* ) => {\n        {\n            let mut total = 0;\n            // TODO: $( total += $x; )*\n            total\n        }\n    };\n}\n\n/// Reads the `i32` that `ptr` points to.\n///\n/// # Safety\n/// `ptr` must be non-null, properly aligned, and point to an initialized `i32`.\npub unsafe fn read_raw(ptr: *const i32) -> i32 {\n    // TODO: unsafe { *ptr }\n    let _ = ptr;\n    0\n}\n\nfn main() {\n    let n = 42;\n    println!(\"sum_all = {}\", sum_all!(10, 20, 12));\n    // SAFETY: `&n` is a valid, aligned pointer to a live `i32`.\n    println!(\"read_raw = {}\", unsafe { read_raw(&n as *const i32) });\n}\n",
       "hints": [
         "Inside `sum_all!`: `$( total += $x; )*`.",
-        "Inside `read_raw`: `unsafe { *ptr }`."
+        "Inside `read_raw`: `unsafe { *ptr }`. Even inside an `unsafe fn`, the dereference goes in an explicit `unsafe` block (the `unsafe_op_in_unsafe_fn` lint).",
+        "Callers write `unsafe { read_raw(ptr) }` because the function is `unsafe fn`: they promise to uphold its `# Safety` contract."
       ],
       "test_mode": "unit",
-      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_macro() {\n        assert_eq!(sum_all!(), 0);\n        assert_eq!(sum_all!(1, 2, 3, 4), 10);\n    }\n    #[test]\n    fn test_unsafe_ptr() {\n        let val = 99;\n        assert_eq!(read_raw(&val as *const i32), 99);\n    }\n}"
+      "test_code": "#[cfg(test)]\nmod tests {\n    use super::*;\n    #[test]\n    fn test_macro() {\n        assert_eq!(sum_all!(), 0);\n        assert_eq!(sum_all!(1, 2, 3, 4), 10);\n    }\n    #[test]\n    fn test_unsafe_ptr() {\n        let val = 99;\n        // SAFETY: `&val` is a valid, aligned pointer to a live `i32`.\n        assert_eq!(unsafe { read_raw(&val as *const i32) }, 99);\n    }\n}"
     },
     {
       "id": "newtypes-invalid-states",
